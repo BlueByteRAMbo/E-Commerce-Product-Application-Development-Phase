@@ -29,9 +29,8 @@ CartHub is a full-stack, production-ready MERN e-commerce application. It featur
 #### Users (Auth)
 - **POST** `/api/auth/login` - Authenticate admin & get token
 
-## Code Quality & Testing
+## Code Quality
 - **Validation**: All POST and PUT requests are protected by `express-validator` to ensure data integrity.
-- **Testing**: The backend includes automated tests using `jest` and `supertest`. To run the test suite, use `npm test` inside the `server/` directory.
 
 ## Deployment
 

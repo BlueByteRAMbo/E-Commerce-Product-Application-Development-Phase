@@ -28,7 +28,7 @@ const importData = async () => {
     const adminUser = new User({
       name: 'Admin User',
       email: 'admin@carthub.com',
-      password: 'admin', 
+      password: 'admin123', 
       isAdmin: true,
     });
 
