@@ -1,0 +1,18 @@
+:root {
+  --color-primary: #0F4C3A;   --color-primary-hover: #0a3528;
+  --color-bg: #F0EFEA;   --color-surface: #FFFFFF;
+  --color-text: #2C2C2C;   --color-text-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-danger: #DC2626;
+  --color-danger-hover: #B91C1C;
+  
+  --font-heading: Georgia, serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
