@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -34,9 +34,9 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="flex justify-center" style={{ minHeight: '75vh', padding: '4rem 1rem 1rem' }}>
+    <div className="flex justify-center items-center" style={{ minHeight: 'calc(100vh - 70px)', padding: '2rem 1rem' }}>
       <div className="card" style={{ width: '100%', maxWidth: '450px', border: 'none', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.15)', height: 'fit-content' }}>
-        <div className="text-center" style={{ padding: '3rem 2rem 2rem', backgroundColor: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
+        <div className="text-center" style={{ padding: '2rem', backgroundColor: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', borderRadius: '50%', backgroundColor: 'rgba(15, 76, 58, 0.05)', marginBottom: '1.5rem', color: 'var(--color-primary)' }}>
             <Lock size={36} />
           </div>
@@ -86,6 +86,11 @@ const AdminLogin = () => {
             >
               {loading ? 'Authenticating...' : 'Sign In'}
             </button>
+            <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+              <Link to="/" className="text-sm font-bold text-muted" style={{ textDecoration: 'none' }}>
+                &larr; Return to Storefront
+              </Link>
+            </div>
           </form>
         </div>
       </div>

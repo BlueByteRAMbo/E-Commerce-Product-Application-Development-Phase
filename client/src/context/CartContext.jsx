@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import toast from 'react-hot-toast';
 
 const CartContext = createContext();
 
@@ -15,23 +16,27 @@ export const CartProvider = ({ children }) => {
   }, [cartItems]);
 
   const addToCart = (product) => {
-    setCartItems((prevItems) => {
-      const existingItem = prevItems.find((item) => item._id === product._id);
-      if (existingItem) {
-        if (existingItem.qty >= product.stock) {
-          alert('Cannot add more of this item, stock limit reached.');
-          return prevItems;
-        }
-        return prevItems.map((item) =>
+    const existingItem = cartItems.find((item) => item._id === product._id);
+    
+    if (existingItem) {
+      if (existingItem.qty >= product.stock) {
+        toast.error('Cannot add more of this item, stock limit reached.');
+        return;
+      }
+      setCartItems((prevItems) =>
+        prevItems.map((item) =>
           item._id === product._id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
+        )
+      );
+      toast.success(`${product.name} quantity increased in cart`);
+    } else {
       if (product.stock <= 0) {
-        alert('This item is out of stock.');
-        return prevItems;
+        toast.error('This item is out of stock.');
+        return;
       }
-      return [...prevItems, { ...product, qty: 1 }];
-    });
+      setCartItems((prevItems) => [...prevItems, { ...product, qty: 1 }]);
+      toast.success(`${product.name} added to cart`);
+    }
   };
 
   const removeFromCart = (id) => {
@@ -41,7 +46,7 @@ export const CartProvider = ({ children }) => {
   const updateQuantity = (id, qty, stock) => {
     if (qty < 1) return;
     if (stock !== undefined && qty > stock) {
-      alert('Cannot add more than available stock.');
+      toast.error('Cannot add more than available stock.');
       return;
     }
     setCartItems((prevItems) =>
@@ -49,12 +54,16 @@ export const CartProvider = ({ children }) => {
     );
   };
 
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
   const cartTotal = cartItems.reduce((acc, item) => acc + item.price * item.qty, 0);
   const itemCount = cartItems.reduce((acc, item) => acc + item.qty, 0);
 
   return (
     <CartContext.Provider
-      value={{ cartItems, addToCart, removeFromCart, updateQuantity, cartTotal, itemCount }}
+      value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartTotal, itemCount }}
     >
       {children}
     </CartContext.Provider>

@@ -29,6 +29,11 @@ const Home = () => {
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebounce(search, 300);
   
+  // Scroll to top when page changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentPage]);
+  
   const [category, setCategory] = useState('All');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -48,13 +53,6 @@ const Home = () => {
         const { data } = await api.get(`/products?${params.toString()}`);
         setProducts(data);
         setCurrentPage(1); // Reset to page 1 on new filter results
-        
-        
-        if (categories.length === 1 && !debouncedSearch && category === 'All') {
-          const uniqueCats = ['All', ...new Set(data.map(p => p.category))];
-          setCategories(uniqueCats);
-        }
-
       } catch (err) {
         setError(err.response?.data?.message || err.message);
       } finally {
@@ -63,7 +61,22 @@ const Home = () => {
     };
 
     fetchProducts();
-  }, [debouncedSearch, category, minPrice, maxPrice, categories.length]); 
+  }, [debouncedSearch, category, minPrice, maxPrice]); 
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const { data } = await api.get('/products/categories');
+        setCategories(['All', ...data]);
+      } catch (error) {
+        console.error('Failed to fetch categories:', error);
+      }
+    };
+    
+    fetchCategories(); // initial fetch
+    const interval = setInterval(fetchCategories, 15000); // poll every 15s
+    return () => clearInterval(interval);
+  }, []); 
 
   return (
     <div>

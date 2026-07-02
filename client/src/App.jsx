@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Cart from './pages/Cart';
@@ -17,6 +18,7 @@ function ProtectedRoute({ children }) {
 function App() {
   return (
     <Router>
+      <Toaster position="bottom-right" />
       <div className="app-container" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Navbar />
         <main className="container" style={{ flexGrow: 1, padding: '2rem 1.5rem' }}>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Plus, Edit2, Trash2, Filter, X, ArrowUp, ArrowDown } from 'lucide-react';
 import api from '../api/axios';
 import Modal from '../components/Modal';
+import toast from 'react-hot-toast';
 
 const AdminDashboard = () => {
   const [products, setProducts] = useState([]);
@@ -118,13 +119,15 @@ const AdminDashboard = () => {
     try {
       if (currentProduct) {
         await api.put(`/products/${currentProduct._id}`, payload);
+        toast.success('Product updated successfully');
       } else {
         await api.post('/products', payload);
+        toast.success('Product created successfully');
       }
       handleCloseModal();
       fetchProducts(); 
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to save product');
+      toast.error(err.response?.data?.message || 'Failed to save product');
     }
   };
 
@@ -132,10 +135,11 @@ const AdminDashboard = () => {
     if (!currentProduct) return;
     try {
       await api.delete(`/products/${currentProduct._id}`);
+      toast.success('Product deleted successfully');
       handleCloseDeleteModal();
       fetchProducts(); 
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete product');
+      toast.error(err.response?.data?.message || 'Failed to delete product');
     }
   };
 

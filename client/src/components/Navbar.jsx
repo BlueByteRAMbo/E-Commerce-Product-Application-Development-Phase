@@ -39,11 +39,17 @@ const Navbar = () => {
                 <LogOut size={18} /> Logout
               </button>
             </div>
-          ) : null}
+          ) : !isAdminRoute && (
+            <Link to="/admin" className="text-sm font-bold text-muted mr-4" style={{ textDecoration: 'none' }}>
+              Admin Login
+            </Link>
+          )}
 
           {!isAdminRoute && (
-            <Link to="/cart" style={{ position: 'relative', display: 'flex', alignItems: 'center', color: 'var(--color-text)' }}>
-              <ShoppingBag size={24} />
+            <Link to="/cart" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', transition: 'background-color 0.2s', backgroundColor: 'var(--color-bg)' }} className="cart-link-hover">
+              <span className="font-bold text-sm">Cart</span>
+              <div style={{ position: 'relative' }}>
+                <ShoppingBag size={24} />
               {itemCount > 0 && (
                 <span style={{
                   position: 'absolute',
@@ -64,6 +70,7 @@ const Navbar = () => {
                   {itemCount}
                 </span>
               )}
+              </div>
             </Link>
           )}
         </div>

@@ -8,13 +8,32 @@ CartHub is a full-stack, production-ready MERN e-commerce application. It featur
 - **Deployment**: Vercel (Frontend) and Render (Backend).
 
 ## Features
-- **Product Listing**: View products in a responsive grid.
+- **Product Listing**: View products in a responsive grid with image carousels on hover.
 - **Search & Filter**: Real-time filtering by category, price, and search term without page reloads.
-- **Shopping Cart**: Add, remove, and adjust quantities. Cart state persists across reloads via `localStorage`.
+- **Shopping Cart**: Add, remove, and adjust quantities. Cart state persists across reloads via `localStorage`. Checkout includes a smooth Lottie animation flow.
+- **UX Polish**: Non-intrusive elegant `react-hot-toast` notifications used for cart errors and admin actions instead of blocking alerts.
 - **Admin Dashboard**: Secure login (JWT) to create, edit, and delete products with a custom confirmation modal.
 - **Clean Design**: A grounded, retail-appropriate UI using CSS variables and a custom theme.
 
-## Local Setup
+## API Endpoints
+
+### Products
+- **GET** `/api/products` - Fetch all products
+- **GET** `/api/products/categories` - Fetch distinct product categories
+- **GET** `/api/products/:id` - Fetch single product
+- **POST** `/api/products` - Create a product (Admin only)
+- **PUT** `/api/products/:id` - Update a product (Admin only)
+- **DELETE** `/api/products/:id` - Delete a product (Admin only)
+- **POST** `/api/products/checkout` - Process cart checkout and deduct stock
+
+#### Users (Auth)
+- **POST** `/api/auth/login` - Authenticate admin & get token
+
+## Code Quality & Testing
+- **Validation**: All POST and PUT requests are protected by `express-validator` to ensure data integrity.
+- **Testing**: The backend includes automated tests using `jest` and `supertest`. To run the test suite, use `npm test` inside the `server/` directory.
+
+## Deployment
 
 ### Prerequisites
 - Node.js (v16+)

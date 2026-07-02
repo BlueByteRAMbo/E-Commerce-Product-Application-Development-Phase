@@ -7,7 +7,7 @@ const CartItem = ({ item }) => {
   return (
     <div className="card flex items-center p-4" style={{ gap: '1rem', border: 'none', borderBottom: '1px solid var(--color-border)', borderRadius: 0 }}>
       <img
-        src={item.imageUrl}
+        src={item.imageUrls?.[0] || item.imageUrl}
         alt={item.name}
         style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }}
       />
